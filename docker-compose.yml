@@ -1,0 +1,22 @@
+
+services:
+  streamlit:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile.streamlit
+    container_name: news-classifier-streamlit
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ./app:/app/app
+      - ./src:/app/src
+      - ./models:/app/models
+      - ./data:/app/data
+      - ./reports:/app/reports
+    ports:
+      - "8502:8501"
+    command: >
+      streamlit run app/app.py
+      --server.address=0.0.0.0
+      --server.port=8501
+
