@@ -1,0 +1,12 @@
+{
+    "vocab_size": 20000,
+    "embedding_dim": 128,
+    "max_length": 70,
+    "rnn_units": 64,
+    "classes": [
+        "World",
+        "Sports",
+        "Business",
+        "Sci/Tech"
+    ]
+}

@@ -1,0 +1,93 @@
+الفرق بين SimpleRNN و LSTM هو أن بجوج شبكات عصبية كيتعاملو مع البيانات المتسلسلة (Sequences)، بحال الجمل والمقالات، ولكن LSTM عندها طريقة أحسن باش تحتافظ بالمعلومات المهمة لمدة طويلة.
+
+نشرح ليك بمثال من مشروع News Classification ديالك.
+1. SimpleRNN شنو كتدير؟
+SimpleRNN كتقرا الجملة كلمة بكلمة، وكل مرة كتحتافظ بمعلومات من الكلمات السابقة باستعمال حاجة سميتها Hidden State.
+
+مثلاً عندنا:
+The government announced a new economic policy
+كتقرا:
+The
+Step 1
+government
+Step 2
+announced
+Step 3
+economic policy
+Step 4
+Hidden State
+
+المعلومات اللي تجمعات من الكلمات السابقة.
+المشكل ديال SimpleRNN هو أنها ملي كتكون الجملة طويلة، ممكن تنسى المعلومات اللي كانت فالبداية.
+
+هاد المشكل معروف بـ Vanishing Gradient.
+2. LSTM شنو كتدير؟
+LSTM هي تطوير لـ RNN، والاسم الكامل ديالها:
+
+Long Short-Term Memory.
+
+الفرق أنها عندها Memory Cell و3 Gates كيتحكمو فالمعلومات:
+ai-com.tistory.com
+1. Forget Gate
+
+كتقرر شنو المعلومات القديمة اللي خاصها تنسا.
+
+2. Input Gate
+
+كتقرر شنو المعلومات الجديدة اللي خاصها تحتافظ بها.
+
+3. Output Gate
+
+كتقرر شنو المعلومات اللي تخرج للمرحلة الموالية.
+
+مثلاً عندنا مقال طويل فيه 200 كلمة، LSTM كتقدر تحتافظ بالمعلومات المهمة من بداية المقال حتى للنهاية بشكل أفضل من SimpleRNN.
+3. الفرق بيناتهم
+SimpleRNN	LSTM
+Architecture بسيطة	Architecture معقدة
+عندها Hidden State	عندها Hidden State + Cell State
+ما عندهاش Gates	عندها 3 Gates
+صعيب تحتافظ بالمعلومات البعيدة	أحسن فالحفاظ على المعلومات البعيدة
+Vanishing Gradient أكثر	كتخفف Vanishing Gradient
+Parameters أقل	Parameters أكثر
+غالباً أسرع	غالباً أبطأ
+4. مثال من مشروعك
+تخيل مقال فيه:
+The government announced several economic reforms.
+After months of discussions, the financial market
+reacted positively to the new policy.
+بغينا نصنفوه:
+Business
+- SimpleRNN: ممكن تفقد بعض المعلومات اللي كانت فبداية المقال.
+- LSTM: عندها إمكانية تحتافظ بالمعلومات المهمة من البداية حتى النهاية.
+ولكن ماشي بالضرورة LSTM دائماً غادي تعطي نتائج أحسن؛ خاصنا نجربو بجوج ونقارن النتائج.
+5. الفرق فالكود ديالك
+فـ SimpleRNN:
+model_rnn = Sequential([    Embedding(20000, 128, mask_zero=True),    SimpleRNN(64),    Dropout(0.3),    Dense(4, activation="softmax")])
+فـ LSTM:
+from tensorflow.keras.layers import LSTMmodel_lstm = Sequential([    Embedding(20000, 128, mask_zero=True),    LSTM(64),    Dropout(0.3),    Dense(4, activation="softmax")])
+لاحظ أن التغيير الأساسي هو:
+SimpleRNN(64)
+ولات:
+LSTM(64)
+باقي Architecture تقريباً نفسها، وهادشي كيخلينا نقارنو بينهم بطريقة عادلة.
+6. أسئلة ممكن تجيك فـ Soutenance
+Q1: Pourquoi utiliser LSTM au lieu de SimpleRNN ?
+
+Parce que LSTM utilise des mécanismes de portes (Gates) qui lui permettent de mieux conserver les informations importantes sur les longues séquences et de réduire le problème du Vanishing Gradient.
+
+Q2: C'est quoi Vanishing Gradient ?
+
+هو ملي Gradient كيولي صغير بزاف أثناء Backpropagation Through Time، وكيولي صعيب على الشبكة تتعلم العلاقات بين الكلمات البعيدة.
+
+Q3: Est-ce que LSTM est toujours meilleure que SimpleRNN ?
+
+Non. LSTM est plus complexe et nécessite généralement plus de ressources. Il faut comparer leurs performances sur les mêmes données.
+اختبر راسك:
+
+علاش LSTM كتقدر تتعامل أحسن مع المقالات الطويلة؟
+حيت كتستعمل Embedding أكبر دائماً.
+حيت عندها Gates وCell State للتحكم فالذاكرة.
+حيت ما كتحتاجش Training.
+صحيح! ممتاز
+
+الخلاصة اللي خاصك تحفظ: SimpleRNN عندها ذاكرة بسيطة كتتعرض أكثر لنسيان المعلومات البعيدة، أما LSTM عندها Gates وCell State كيساعدوها تحتافظ بالمعلومات المهمة لمدة أطول.
