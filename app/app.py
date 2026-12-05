@@ -70,13 +70,10 @@ if st.button("Classify Article", type="primary"):
         confidence = float(probs[best_idx])
 
         st.success(f"**Predicted Category:** {best_label} ({confidence:.1%} confidence)")
-
+        
         # Probabilities chart and table
         prob_df = pd.DataFrame({
             "Category": class_names,
             "Probability": probs,
         }).set_index("Category")
-
-        st.subheader("Class Probabilities")
-        st.bar_chart(prob_df)
         st.dataframe(prob_df.style.format({"Probability": "{:.2%}"}), use_container_width=True)
