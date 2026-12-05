@@ -1,13 +1,22 @@
-project.md
-models/keras_lstm/best_keras_lstm.keras
-data/raw/train.zip
-data/processed/test.csv
-data/processed/train.csv
-data/processed/val.csv
-data/processed/config.json
-data/processed/sequences.npz
-data/processed/tokenizer.json
-data/raw/test.jsonl
-data/raw/train.jsonl
-results/keras_lstm/history.json
+# Environment & secrets
+.venv/
+.env
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
 
+# Brief & scratch
+project.md
+
+# Raw & processed datasets
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Large trained models
+models/**/*.keras
+models/**/*.h5
+models/word2vec/*
+*.keras
+*.pkl
